@@ -1,0 +1,86 @@
+/* Shared navbar styling — loaded LAST on every page, so it settles the many earlier navbar rules in one place. */
+header.topbar{position:fixed!important;top:0;left:0;right:0;z-index:5000!important;display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px;padding:0 4.5%;overflow:visible!important;border-bottom:0!important}
+/* readable over bright photographs before the page is scrolled */
+header.topbar:not(.scrolled){background:linear-gradient(180deg,rgba(22,15,10,.88) 0%,rgba(22,15,10,.55) 60%,rgba(22,15,10,0) 100%)!important}
+header.topbar nav{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(14px,1.7vw,28px);white-space:nowrap;position:relative;overflow:visible!important;z-index:5001}
+header.topbar nav>a{font-size:11px!important;font-weight:400;letter-spacing:1px!important;text-transform:uppercase;color:#f1e6d6;position:relative;padding:6px 0}
+header.topbar nav>a:hover,header.topbar nav>a.active{color:#f3dca4}
+header.topbar .language{font-size:11px!important;font-weight:400;padding:7px 12px!important;line-height:1.2;white-space:nowrap}
+
+/* More */
+header.topbar .nav-more{position:relative!important;display:block!important;width:auto;flex:0 0 auto;z-index:5002}
+header.topbar .nav-more summary{display:flex;align-items:center;gap:6px;padding:6px 0!important;cursor:pointer;user-select:none;list-style:none;white-space:nowrap;font-size:11px!important;font-weight:400!important;line-height:1.2;letter-spacing:1px!important;text-transform:uppercase;color:#f1e6d6}
+header.topbar .nav-more summary::-webkit-details-marker{display:none}
+header.topbar .nav-more summary::marker{content:""}
+header.topbar .nav-more summary span{display:inline-block;margin:0!important;font-size:11px!important;color:#d9b46c;transition:transform .18s ease}
+header.topbar .nav-more[open] summary span{transform:rotate(180deg)}
+header.topbar .nav-more[open] summary,header.topbar .nav-more.has-active summary,header.topbar .nav-more summary:hover{color:#f3dca4}
+header.topbar .nav-more-menu{position:absolute!important;top:calc(100% + 14px)!important;bottom:auto!important;right:0!important;left:auto!important;transform:none!important;margin:0!important;min-width:210px!important;padding:8px!important;background:#211a16!important;border:1px solid rgba(207,174,119,.38)!important;box-shadow:0 18px 40px rgba(0,0,0,.4)!important;gap:2px;z-index:6000!important}
+header.topbar .nav-more:not([open])>.nav-more-menu{display:none!important}
+header.topbar .nav-more[open]>.nav-more-menu{display:grid!important}
+header.topbar .nav-more-menu a{display:block;padding:12px 14px;font-size:11px!important;font-weight:400;letter-spacing:1px!important;text-transform:uppercase;color:#f2e8d9;white-space:nowrap}
+header.topbar .nav-more-menu a:hover,header.topbar .nav-more-menu a.active{background:rgba(194,153,94,.18);color:#e6c68c}
+
+/* Hindi: bigger, no caps/spacing so the matras stay legible */
+body.hi header.topbar nav{gap:clamp(12px,1.5vw,24px)}
+body.hi header.topbar nav>a,body.hi header.topbar .nav-more summary,body.hi header.topbar .nav-more summary i{font-size:16px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4}
+body.hi header.topbar .nav-more-menu a{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important}
+body.hi header.topbar .language{font-size:14px!important;font-weight:400!important;letter-spacing:0!important;padding:6px 14px!important}
+body.hi header.topbar .brand-copy small{font-size:12px;letter-spacing:.5px!important}
+
+/* Collapse to the burger menu before the (longer) Hindi labels can run out of room */
+.mobile-menu{display:none}
+@media(max-width:1180px){
+  header.topbar{height:70px}
+  header.topbar .mobile-menu{display:block!important;font-size:26px;line-height:1;color:#f1e6d6;background:none;border:0;cursor:pointer;padding:8px}
+  header.topbar nav{position:absolute!important;top:70px;left:0;right:0;max-height:calc(100vh - 70px);overflow-y:auto!important;flex-direction:column;align-items:stretch;gap:6px;padding:18px 6% 24px;background:#33261d;white-space:normal;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  header.topbar nav:not(.open){display:none!important}
+  header.topbar nav.open{display:flex!important}
+  header.topbar nav>a{font-size:15px!important;padding:12px 0;border-bottom:1px solid rgba(207,174,119,.14)}
+  header.topbar nav>a:after{display:none}
+  header.topbar .nav-more{width:100%!important}
+  header.topbar .nav-more summary{font-size:15px!important;padding:12px 0!important;border-bottom:1px solid rgba(207,174,119,.14);justify-content:space-between}
+  header.topbar .nav-more-menu{position:static!important;min-width:0!important;margin:4px 0 4px 14px!important;padding:2px 0 2px 10px!important;background:transparent!important;border:0!important;border-left:1px solid rgba(207,174,119,.4)!important;box-shadow:none!important}
+  header.topbar .nav-more-menu a{font-size:15px!important;padding:11px 8px}
+  header.topbar .language{align-self:flex-start;margin-top:10px;font-size:15px!important}
+  body.hi header.topbar nav>a,body.hi header.topbar .nav-more summary,body.hi header.topbar .nav-more summary i,body.hi header.topbar .nav-more-menu a{font-size:17px!important}
+  body.hi header.topbar .language{font-size:15px!important}
+}
+@media(max-width:480px){header.topbar{padding:0 5%}header.topbar .brand-copy b{font-size:14px}}
+
+/* Site-wide typeface: Times New Roman everywhere, never italic.
+   Devanagari falls through to a Hindi serif because Times New Roman has no Devanagari glyphs. */
+:root:root:root:root:root:root body,:root:root:root:root:root:root body *,:root:root:root:root:root:root body *::before,:root:root:root:root:root:root body *::after{font-family:"Times New Roman",Times,"Noto Serif Devanagari","Kohinoor Devanagari","Nirmala UI","Mangal",serif!important;font-style:normal!important}
+
+/* Home hero: stop descenders (g, y) of the animated headline being clipped */
+body:not(.hi) .hero h1 .w{padding-top:.06em!important;padding-bottom:.32em!important;margin-bottom:-.32em!important}
+
+/* Fix hero heading getting cut off on mobile */
+.hero-content {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.hero h1 {
+  max-width: 100%;
+  font-size: clamp(2.4rem, 11vw, 5rem) !important;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+
+.hero h1 span,
+.hero h1 em {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  .hero h1 em {
+    margin-left: 0 !important;
+    padding-left: 0.6em !important; /* keeps a small indent; set to 0 for none */
+    font-size: 0.92em;
+  }
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<meta content="#2b1f19" name="theme-color"/>
+<meta content="Explore Mantriyon Ki Chhatri, the Mantri family heritage, and the art and architecture of Churu, Rajasthan." name="description"/>
+<title>Heritage &amp; Family — Mantriyon Ki Chhatri</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A5%3C/text%3E%3C/svg%3E" rel="icon"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="palace.css" rel="stylesheet"/>
+<link href="pages.css" rel="stylesheet"/><link href="dynamic.css" rel="stylesheet"/><link href="navbar.css" rel="stylesheet"/>
+<script src="supabase-config.js"></script><script defer="" src="content.js"></script></head>
+<body data-page="heritage">
+<div class="grain"></div>
+<div class="curtain" id="curtain"></div>
+<div class="loader done" id="loader"></div>
+<!-- NAVIGATION -->
+<div id="site-navbar"></div><script src="navbar.js"></script>
+<main>
+<style>
+.heritage-image-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 10, 7, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    cursor: zoom-out;
+}
+
+.heritage-image-viewer.active {
+    display: flex;
+}
+
+.heritage-image-viewer img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    transition: transform .3s ease;
+}
+
+.heritage-image-viewer .close-viewer {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+</style>
+<div class="heritage-image-viewer" id="heritageImageViewer">
+<span class="close-viewer">×</span>
+<img alt="Enlarged heritage photograph" src=""/>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const storyImage = document.querySelector('.story-visual .story-image');
+    const viewer = document.getElementById('heritageImageViewer');
+    const viewerImage = viewer.querySelector('img');
+    const closeButton = viewer.querySelector('.close-viewer');
+
+    if (!storyImage) return;
+
+    storyImage.addEventListener('click', function () {
+        const background = getComputedStyle(storyImage).backgroundImage;
+        const match = background.match(/url\(["']?(.*?)["']?\)/);
+
+        if (!match) return;
+
+        viewerImage.src = match[1];
+        viewer.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+
+    function closeViewer() {
+        viewer.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    closeButton.addEventListener('click', closeViewer);
+
+    viewer.addEventListener('click', function (e) {
+        if (e.target === viewer) closeViewer();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeViewer();
+    });
+});
+</script>
+<!-- PAGE HERO -->
+<section class="page-hero">
+<div class="page-hero-bg" data-ci="heritage:0" style="background-image:url('assets/heritage.JPG')"></div>
+<div class="page-hero-shade"></div>
+<div class="page-hero-inner">
+<p class="crumb">
+<a data-ck="heritage:7" data-en="HOME" data-hi="मुख पृष्ठ" href="index.html">HOME</a>
+<i>/</i>
+HERITAGE
+</p>
+<h1 data-ck="heritage:8" data-en="Heritage &amp; Family" data-hi="विरासत और परिवार">
+Heritage &amp; Family
+</h1>
+<p class="page-sub" data-ck="heritage:9" data-en="The monument, the memorial and the Mantri family behind it." data-hi="स्मारक, स्मृति और उसके पीछे मंत्री परिवार।">
+The monument, the memorial and the Mantri family behind it.
+</p>
+</div>
+<div class="page-hero-arch"></div>
+</section>
+<!-- MONUMENT STORY -->
+<section class="story section" id="monument">
+<div class="story-layout">
+<!-- HEADING -->
+<div class="story-heading reveal">
+<h2 data-ck="heritage:11" data-en="More than&lt;br&gt;a monument." data-hi="स्मारक से&lt;br&gt;बढ़कर।">
+More than<br/>a monument.
+</h2>
+<div class="gold-rule"></div>
+<p class="story-quote" data-ck="heritage:12" data-en="A place where devotion, artistry and memory meet." data-hi="एक ऐसा स्थान जहाँ श्रद्धा, कला और स्मृतियाँ मिलती हैं।">
+A place where devotion, artistry and memory meet.
+</p>
+</div>
+<!-- HERITAGE IMAGE -->
+<div class="story-visual reveal">
+<div class="story-image" data-ci="heritage:1" style="
+            background-image:
+            linear-gradient(0deg, #2d211a33, #2d211a00),
+            url('./assets/heritagephoto.png') !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+         ">
+</div>
+<div class="image-frame"></div>
+<div class="vertical-caption" data-ck="heritage:13">
+        GAUSHALA ROAD · CHURU
+    </div>
+<div class="image-number">
+        1865<span data-ck="heritage:14"> · BUILT</span>
+</div>
+</div>
+<!-- 
+
+<div class="story-visual reveal">
+
+<div class="story-image"
+style="background-image:linear-gradient(0deg,#2d211a33,#2d211a00),url('assets/Heritage.jpg');">
+</div>
+
+<div class="image-frame"></div>
+
+<div class="vertical-caption">
+GAUSHALA ROAD · CHURU
+</div>
+
+<div class="image-number">
+1865<span> · BUILT</span>
+</div>
+
+</div> -->
+<!-- 
+
+<div class="story-copy reveal">
+
+<p
+data-en="Located on Gaushala Road in Churu, Rajasthan, Mantriyon Ki Chhatri is a historic site associated with the Mantri family. Its two-storey form, temple spaces and painted surfaces offer a glimpse into the cultural world of Shekhawati."
+data-hi="राजस्थान के चूरू में गौशाला मार्ग पर स्थित मंत्रियों की छतरी, मंत्री परिवार से जुड़ा एक ऐतिहासिक स्थल है। इसकी दो मंज़िला संरचना, मंदिर परिसर और भित्ति चित्र शेखावाटी की सांस्कृतिक दुनिया की झलक देते हैं।">
+
+Located on Gaushala Road in Churu, Rajasthan, Mantriyon Ki Chhatri is a historic site associated with the Mantri family. Its two-storey form, temple spaces and painted surfaces offer a glimpse into the cultural world of Shekhawati.
+
+</p>
+
+
+<p class="muted"
+data-en="The chhatri was built in 1865 in memory of Chimanaram Ji Mantri. A Shivalaya and the temple of Lord Gaurishankar (Shiva and Parvati) lie beneath it, and a staircase leads to the upper floor. Its main entrance faces east."
+data-hi="इस छतरी का निर्माण सन् 1865 में चिमनाराम जी मंत्री की स्मृति में करवाया गया था। इसके नीचे शिवालय तथा भगवान गौरीशंकर का मंदिर है, और ऊपर जाने के लिए सीढ़ियाँ बनी हैं। इसका मुख्य द्वार पूर्वाभिमुख है।">
+
+The chhatri was built in 1865 in memory of Chimanaram Ji Mantri. A Shivalaya and the temple of Lord Gaurishankar (Shiva and Parvati) lie beneath it, and a staircase leads to the upper floor. Its main entrance faces east.
+
+</p>
+
+
+<p class="muted"
+data-en="The monument is cared for by the Chimanaram Ji Mantri Charitable Trust, formed in 1965, and has been renovated and repainted from time to time to preserve its murals. A second two-storey chhatri of the Mantri family stands nearby on Gaushala Road, close to Tejpal Lohia’s bagichi, with a well beside it."
+data-hi="यह स्मारक वर्ष 1965 में गठित चिमनाराम जी मंत्री चैरिटेबल ट्रस्ट की देखरेख में है और इसके भित्ति चित्रों को सहेजने के लिए समय-समय पर जीर्णोद्धार व रंग-रोगन होता रहा है। गौशाला मार्ग पर तेजपाल लोहिया की बगीची के पास मंत्री परिवार की एक और दो-मंज़िला छतरी है, जिसके पास कुआँ भी बना है।">
+
+The monument is cared for by the Chimanaram Ji Mantri Charitable Trust, formed in 1965, and has been renovated and repainted from time to time to preserve its murals. A second two-storey chhatri of the Mantri family stands nearby on Gaushala Road, close to Tejpal Lohia’s bagichi, with a well beside it.
+
+</p>
+
+</div>
+
+</div>
+
+</section> -->
+<!-- STORY CONTENT -->
+<div class="story-copy reveal">
+<p class="eyebrow" data-ck="heritage:15">MANTRIYON KI CHHATRI, CHURU</p>
+<h2 class="story-title" data-ck="heritage:16" data-en="Ancestral Heritage of the Mantri Family" data-hi="मंत्री परिवार की पैतृक विरासत">
+        Ancestral Heritage of the Mantri Family
+    </h2>
+<p data-ck="heritage:17" data-en="Located at Jhariya Ki Mori, Taranagar Road (towards Gaushala Marg), Churu, Rajasthan, Mantriyon Ki Chhatri is an important ancestral heritage monument associated with the Mantri family, reflecting the rich cultural, religious and architectural traditions of the Shekhawati region." data-hi="राजस्थान के चूरू में झरिया की मोरी, तारानगर रोड (गौशाला मार्ग की ओर) पर स्थित मंत्रियों की छतरी, मंत्री परिवार से जुड़ा एक महत्वपूर्ण पैतृक धरोहर स्मारक है, जो शेखावाटी क्षेत्र की समृद्ध सांस्कृतिक, धार्मिक और स्थापत्य परंपराओं को दर्शाता है।">
+
+    Located at Jhariya Ki Mori, Taranagar Road (towards Gaushala Marg), Churu, Rajasthan, <strong>Mantriyon Ki Chhatri</strong> is an important ancestral heritage monument associated with the Mantri family, reflecting the rich cultural, religious and architectural traditions of the Shekhawati region.
+
+    </p>
+<p class="muted" data-ck="heritage:18" data-en="The two-storeyed monument was constructed in the year 1865, at an initial construction cost of Rs. 6,700/- at that time. The Chhatris were built in memory of the departed members of the Mantri family. This Chhatri is adorned with beautiful traditional wall paintings (frescoes), reflecting the artistic craftsmanship and cultural traditions of the bygone era." data-hi="इस दो मंज़िला स्मारक का निर्माण वर्ष 1865 में उस समय की 6,700 रुपये की प्रारंभिक निर्माण लागत से करवाया गया था। ये छतरियाँ मंत्री परिवार के दिवंगत सदस्यों की स्मृति में बनाई गई थीं। यह छतरी सुंदर पारंपरिक भित्ति चित्रों (फ्रेस्को) से सुसज्जित है, जो बीते युग की कलात्मक शिल्पकला और सांस्कृतिक परंपराओं को दर्शाते हैं।">
+
+    The two-storeyed monument was constructed in the year <strong>1865</strong>, at an initial construction cost of <strong>Rs. 6,700/-</strong> at that time. The Chhatris were built in memory of the departed members of the Mantri family. This Chhatri is adorned with beautiful traditional wall paintings (frescoes), reflecting the artistic craftsmanship and cultural traditions of the bygone era.
+
+    </p>
+<p class="muted" data-ck="heritage:19" data-en="Beneath the Chhatri are a Shivalaya and a temple dedicated to Lord Gaurishankar (Lord Shiva and Goddess Parvati). A staircase leads to the upper floor, and the main entrance of the monument faces east. Its traditional architectural features and painted surfaces reflect the artistic excellence and cultural heritage of that period." data-hi="छतरी के नीचे एक शिवालय और भगवान गौरीशंकर (भगवान शिव और माता पार्वती) को समर्पित मंदिर स्थित हैं। ऊपर की मंज़िल तक जाने के लिए सीढ़ियाँ बनी हैं और स्मारक का मुख्य प्रवेश द्वार पूर्व दिशा की ओर है। इसकी पारंपरिक स्थापत्य विशेषताएँ और चित्रित सतहें उस काल की कलात्मक उत्कृष्टता और सांस्कृतिक विरासत को दर्शाती हैं।">
+
+    Beneath the Chhatri are a Shivalaya and a temple dedicated to <strong>Lord Gaurishankar (Lord Shiva and Goddess Parvati)</strong>. A staircase leads to the upper floor, and the main entrance of the monument faces east. Its traditional architectural features and painted surfaces reflect the artistic excellence and cultural heritage of that period.
+
+    </p>
+<p class="muted" data-ck="heritage:20" data-en="The monument stands on an ancestral property comprising approximately 7,800 square yards of land, which forms an integral part of the Mantri family's ancestral heritage." data-hi="यह स्मारक लगभग 7,800 वर्ग गज भूमि वाली पैतृक संपत्ति पर स्थित है, जो मंत्री परिवार की पैतृक विरासत का एक अभिन्न हिस्सा है।">
+
+    The monument stands on an ancestral property comprising approximately <strong>7,800 square yards of land</strong>, which forms an integral part of the Mantri family's ancestral heritage.
+
+    </p>
+<p class="muted" data-ck="heritage:21" data-en="In addition to the existing temples, new temples dedicated to Maa Nav Durga and Lord Hanuman were constructed within the same premises in October 2025, further enhancing the religious and spiritual significance of the complex." data-hi="मौजूदा मंदिरों के अतिरिक्त, अक्टूबर 2025 में इसी परिसर में माँ नवदुर्गा और भगवान हनुमान को समर्पित नए मंदिरों का निर्माण किया गया, जिससे इस परिसर का धार्मिक और आध्यात्मिक महत्व और बढ़ गया।">
+
+    In addition to the existing temples, new temples dedicated to <strong>Maa Nav Durga and Lord Hanuman</strong> were constructed within the same premises in <strong>October 2025</strong>, further enhancing the religious and spiritual significance of the complex.
+
+    </p>
+<p class="muted" data-ck="heritage:22" data-en="In 1965, the family members of Late Shri Chimanramji Mantri established a family charitable trust under the name Shri Chimanramji Mantri Charity Trust, Churu, with the objective of looking after, preserving and maintaining this historic monument, temples and associated ancestral property." data-hi="वर्ष 1965 में स्वर्गीय श्री चिमनरामजी मंत्री के परिवार के सदस्यों ने श्री चिमनरामजी मंत्री चैरिटी ट्रस्ट, चूरू के नाम से एक पारिवारिक धर्मार्थ ट्रस्ट की स्थापना की। इसका उद्देश्य इस ऐतिहासिक स्मारक, मंदिरों और संबंधित पैतृक संपत्ति की देखरेख, संरक्षण और रखरखाव करना है।">
+
+    In 1965, the family members of Late Shri Chimanramji Mantri established a family charitable trust under the name <strong>Shri Chimanramji Mantri Charity Trust, Churu</strong>, with the objective of looking after, preserving and maintaining this historic monument, temples and associated ancestral property.
+
+    </p>
+<p class="muted" data-ck="heritage:23" data-en="Mantriyon Ki Chhatri stands as a symbol of the Mantri family's ancestral legacy, religious faith and cultural heritage. The family Trust remains committed to preserving this valuable heritage and passing it on to future generations." data-hi="मंत्रियों की छतरी मंत्री परिवार की पैतृक विरासत, धार्मिक आस्था और सांस्कृतिक धरोहर का प्रतीक है। पारिवारिक ट्रस्ट इस मूल्यवान विरासत को संरक्षित रखने और आने वाली पीढ़ियों तक पहुँचाने के लिए प्रतिबद्ध है।">
+<strong>Mantriyon Ki Chhatri</strong> stands as a symbol of the Mantri family's ancestral legacy, religious faith and cultural heritage. The family Trust remains committed to preserving this valuable heritage and passing it on to future generations.
+
+    </p>
+</div><!-- /.story-layout -->
+</section><!-- /#monument -->
+<!-- PAST & PRESENT TRUSTEES -->
+<style>
+  .trustees-section{padding:76px 6%;background:#f3eadc}
+  .trustees-inner{max-width:1180px;margin:0 auto}
+  .trustees-intro{max-width:760px;margin:0 auto 38px;text-align:center}
+  .trustees-kicker{color:#a7834d;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+  .trustees-intro h2{margin:12px 0;color:#403329;font:500 clamp(34px,4.6vw,56px)/1.1 "Cormorant Garamond",Georgia,serif}
+  .trustees-intro h2 i{color:#a7834d}
+  .trustees-intro p{color:#766858;line-height:1.8}
+  .trustee-board{display:grid;grid-template-columns:1.1fr 1fr .85fr;gap:0;background:#faf7ef;border:1px solid #dfd2bd;box-shadow:0 14px 34px rgba(64,45,28,.07)}
+  .trustee-col{min-width:0;border-right:1px solid #e6dac8}
+  .trustee-col:last-child{border-right:0}
+  .trustee-col-head{margin:0;padding:16px 20px;background:#493a30;color:#ead9b8;display:flex;flex-direction:column;gap:3px;font:500 21px/1.2 "Cormorant Garamond",Georgia,serif}
+  .trustee-col-head small{font:500 13px/1.4 "Noto Serif Devanagari",serif;color:#d8c08f}
+  .trustee-list{list-style:none;margin:0;padding:0}
+  .trustee-list li{display:flex;flex-direction:column;gap:2px;padding:13px 20px;border-bottom:1px solid #e6dac8}
+  .trustee-list li:nth-child(even){background:#f1e8d9}
+  .trustee-list li:hover{background:#e9dcc6}
+  .tn-hi{font:600 15px/1.5 "Noto Serif Devanagari",serif;color:#44372c}
+  .tn-en{font:400 13px/1.4 "DM Sans",sans-serif;color:#7b6a58;letter-spacing:.01em}
+  @media(max-width:900px){.trustee-board{grid-template-columns:1fr}.trustee-col{border-right:0;border-bottom:1px solid #dfd2bd}.trustee-col:last-child{border-bottom:0}}
+  @media(max-width:600px){.trustees-section{padding:48px 15px}}
+</style>
+<section aria-labelledby="trustees-title" class="trustees-section" id="trustees">
+<div class="trustees-inner">
+<div class="trustees-intro">
+<span class="trustees-kicker">THE PEOPLE WHO SERVE THE LEGACY</span>
+<h2 id="trustees-title"></i>Past, <i> Present Trustees <i>&amp; Project Director</i></h2>
+<p>Honouring those who have guided the Shri Chimanramji Mantri Charity Trust and cared for this family heritage.</p>
+</div>
+<div class="trustee-board">
+<div class="trustee-col"><h3 class="trustee-col-head"><span>Past Trustees</span><small lang="hi">पूर्व न्यासी</small></h3><ul class="trustee-list"><li><span class="tn-hi" lang="hi">स्व. मालचन्द मंत्री</span><span class="tn-en" lang="en">Late Malchand Mantri</span></li><li><span class="tn-hi" lang="hi">स्व. सागरमल मंत्री</span><span class="tn-en" lang="en">Late Sagarmal Mantri</span></li><li><span class="tn-hi" lang="hi">स्व. गंगाधर मंत्री</span><span class="tn-en" lang="en">Late Gangadhar Mantri</span></li><li><span class="tn-hi" lang="hi">स्व. मदनमोहन मंत्री</span><span class="tn-en" lang="en">Late Madanmohan Mantri</span></li><li><span class="tn-hi" lang="hi">स्व. बजरंगलाल मंत्री</span><span class="tn-en" lang="en">Late Bajranglal Mantri</span></li><li><span class="tn-hi" lang="hi">स्व. मनोहरलाल मंत्री</span><span class="tn-en" lang="en">Late Manoharlal Mantri</span></li><li><span class="tn-hi" lang="hi">स्व. शंकरलाल मंत्री</span><span class="tn-en" lang="en">Late Shankarlal Mantri</span></li><li><span class="tn-hi" lang="hi">स्व. बनवारीलाल मंत्री</span><span class="tn-en" lang="en">Late Banwarilal Mantri</span></li><li><span class="tn-hi" lang="hi">स्व. सत्यनारायण मंत्री</span><span class="tn-en" lang="en">Late Satyanarayan Mantri</span></li><li><span class="tn-hi" lang="hi">श्री प्रकाशचन्द मंत्री</span><span class="tn-en" lang="en">Shri Prakashchand Mantri</span></li></ul></div><div class="trustee-col"><h3 class="trustee-col-head"><span>Present Trustees</span><small lang="hi">वर्तमान न्यासी</small></h3><ul class="trustee-list"><li><span class="tn-hi" lang="hi">श्री मुरारीलाल मंत्री</span><span class="tn-en" lang="en">Shri Murarilal Mantri</span></li><li><span class="tn-hi" lang="hi">श्री देवेंद्र कुमार मंत्री</span><span class="tn-en" lang="en">Shri Devendra Kumar Mantri</span></li><li><span class="tn-hi" lang="hi">श्री राममोहन मंत्री</span><span class="tn-en" lang="en">Shri Ram Mohan Mantri</span></li><li><span class="tn-hi" lang="hi">श्री प्रशांत कुमार मंत्री</span><span class="tn-en" lang="en">Shri Prashant Kumar Mantri</span></li><li><span class="tn-hi" lang="hi">श्री शशांकधर मंत्री</span><span class="tn-en" lang="en">Shri Shashankdhar Mantri</span></li></ul></div><div class="trustee-col"><h3 class="trustee-col-head"><span>Project Director</span><small lang="hi">परियोजना निदेशक</small></h3><ul class="trustee-list"><li><span class="tn-hi" lang="hi">श्री श्रीराम सैनी</span><span class="tn-en" lang="en">Shri Shriram Saini</span></li></ul></div>
+</div>
+</div>
+</section>
+
+<!-- TRIBUTE TO THE ANCESTORS (last section) -->
+<style>
+/* A TRIBUTE TO OUR ROOTS - light floral theme, compact so it fits one screen, poem scrolls inside */
+.ancestors-section{position:relative;overflow:hidden;color:#3d2b20;padding:clamp(40px,5vw,60px) 24px;
+  background-color:#fbf3e4;background-image:linear-gradient(rgba(251,243,228,.38),rgba(251,243,228,.38)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cellipse cx='60' cy='62' rx='3.9200000000000004' ry='14' fill='%239aa874' opacity='0.55' transform='rotate(40 60 62)'/%3E%3Cellipse cx='30' cy='28' rx='3.3600000000000003' ry='12' fill='%239aa874' opacity='0.55' transform='rotate(-50 30 28)'/%3E%3Cellipse cx='168' cy='150' rx='3.9200000000000004' ry='14' fill='%239aa874' opacity='0.55' transform='rotate(-30 168 150)'/%3E%3Cellipse cx='190' cy='182' rx='3.08' ry='11' fill='%239aa874' opacity='0.55' transform='rotate(60 190 182)'/%3E%3Cg transform='translate(46 46)' opacity='0.55'%3E%3Cellipse cx='0' cy='-12.4' rx='6.800000000000001' ry='12.4' fill='%23e9b8a4' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-12.4' rx='6.800000000000001' ry='12.4' fill='%23e9b8a4' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-12.4' rx='6.800000000000001' ry='12.4' fill='%23e9b8a4' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-12.4' rx='6.800000000000001' ry='12.4' fill='%23e9b8a4' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-12.4' rx='6.800000000000001' ry='12.4' fill='%23e9b8a4' transform='rotate(288)'/%3E%3Ccircle r='4.4' fill='%23d9a441'/%3E%3C/g%3E%3Cg transform='translate(168 168)' opacity='0.6'%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f1cf8a' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f1cf8a' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f1cf8a' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f1cf8a' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f1cf8a' transform='rotate(288)'/%3E%3Ccircle r='3.96' fill='%23c98a2e'/%3E%3C/g%3E%3Cg transform='translate(176 40)' opacity='0.5'%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23efc7b8' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23efc7b8' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23efc7b8' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23efc7b8' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23efc7b8' transform='rotate(288)'/%3E%3Ccircle r='2.42' fill='%23d9a441'/%3E%3C/g%3E%3Cg transform='translate(40 176)' opacity='0.5'%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23f0d79b' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23f0d79b' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23f0d79b' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23f0d79b' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-6.82' rx='3.74' ry='6.82' fill='%23f0d79b' transform='rotate(288)'/%3E%3Ccircle r='2.42' fill='%23c98a2e'/%3E%3C/g%3E%3Ccircle cx='110' cy='110' r='3' fill='%23d9a441' opacity='.45'/%3E%3C/svg%3E")}
+.ancestors-section::before,.ancestors-section::after{content:"";position:absolute;width:clamp(170px,24vw,330px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cellipse cx='80' cy='150' rx='16.8' ry='60' fill='%238f9f6a' opacity='0.5' transform='rotate(20 80 150)'/%3E%3Cellipse cx='150' cy='70' rx='16.8' ry='60' fill='%238f9f6a' opacity='0.5' transform='rotate(95 150 70)'/%3E%3Cellipse cx='40' cy='70' rx='12.88' ry='46' fill='%238f9f6a' opacity='0.45' transform='rotate(-35 40 70)'/%3E%3Cellipse cx='110' cy='40' rx='11.760000000000002' ry='42' fill='%238f9f6a' opacity='0.4' transform='rotate(60 110 40)'/%3E%3Cg transform='translate(60 60)' opacity='0.8'%3E%3Cellipse cx='0' cy='-32.24' rx='17.68' ry='32.24' fill='%23f0b9a2' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-32.24' rx='17.68' ry='32.24' fill='%23f0b9a2' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-32.24' rx='17.68' ry='32.24' fill='%23f0b9a2' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-32.24' rx='17.68' ry='32.24' fill='%23f0b9a2' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-32.24' rx='17.68' ry='32.24' fill='%23f0b9a2' transform='rotate(288)'/%3E%3Ccircle r='11.44' fill='%23d49a35'/%3E%3C/g%3E%3Cg transform='translate(150 38)' opacity='0.85'%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(288)'/%3E%3Ccircle r='7.48' fill='%23c98a2e'/%3E%3C/g%3E%3Cg transform='translate(36 150)' opacity='0.85'%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-21.08' rx='11.56' ry='21.08' fill='%23f3d38f' transform='rotate(288)'/%3E%3Ccircle r='7.48' fill='%23c98a2e'/%3E%3C/g%3E%3Cg transform='translate(118 112)' opacity='0.75'%3E%3Cellipse cx='0' cy='-17.36' rx='9.520000000000001' ry='17.36' fill='%23ecaea0' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-17.36' rx='9.520000000000001' ry='17.36' fill='%23ecaea0' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-17.36' rx='9.520000000000001' ry='17.36' fill='%23ecaea0' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-17.36' rx='9.520000000000001' ry='17.36' fill='%23ecaea0' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-17.36' rx='9.520000000000001' ry='17.36' fill='%23ecaea0' transform='rotate(288)'/%3E%3Ccircle r='6.16' fill='%23d49a35'/%3E%3C/g%3E%3Cg transform='translate(205 92)' opacity='0.7'%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(288)'/%3E%3Ccircle r='3.96' fill='%23d49a35'/%3E%3C/g%3E%3Cg transform='translate(84 205)' opacity='0.7'%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-11.16' rx='6.12' ry='11.16' fill='%23f0b9a2' transform='rotate(288)'/%3E%3Ccircle r='3.96' fill='%23d49a35'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+  pointer-events:none;font-size:0;color:transparent;opacity:.9}
+.ancestors-section::before{top:-10px;left:-10px}
+.ancestors-section::after{right:-10px;bottom:-10px;transform:rotate(180deg)}
+.ancestors-inner{position:relative;z-index:1;width:min(100%,760px)}
+.ancestors-heading{margin-bottom:18px}
+.ancestors-kicker{color:#9a7440}
+.ancestors-flourish{margin:6px 0 2px;font-size:18px;color:#b98a46}
+.ancestors-heading h2{color:#5a3a22;font-size:clamp(28px,3.6vw,40px);line-height:1.35}
+.ancestors-heading>p{margin:6px 0 0;color:#9a7440;font-size:clamp(20px,2.4vw,26px);line-height:1.15}
+.ancestors-scroll{position:relative;max-height:clamp(250px,50vh,430px);overflow-y:auto;padding:22px clamp(16px,4vw,38px) 20px;
+  background:rgba(255,251,242,.88);border:1px solid rgba(185,138,70,.45);border-radius:6px;box-shadow:0 10px 30px rgba(110,75,35,.12);
+  scrollbar-width:thin;scrollbar-color:#c49a55 transparent;-webkit-overflow-scrolling:touch}
+.ancestors-scroll:focus-visible{outline:2px solid #b98a46;outline-offset:3px}
+.ancestors-scroll::-webkit-scrollbar{width:7px}
+.ancestors-scroll::-webkit-scrollbar-thumb{background:#c49a55;border-radius:6px}
+.ancestors-poem{width:100%;font:500 clamp(15px,1.6vw,18px)/1.55 "Noto Serif Devanagari",serif;color:#43301f}
+.ancestors-poem p{margin:0 0 11px}
+.ancestors-prayer{width:100%;margin:16px 0 0;padding:14px 8px;border-top:1px solid rgba(185,138,70,.5);border-bottom:1px solid rgba(185,138,70,.5);color:#5a3f28;font:500 clamp(14px,1.5vw,16px)/1.65 "Noto Serif Devanagari",serif}
+.ancestors-byline{margin-top:14px;color:#8a5f2c;font:600 14px/1.6 "Noto Serif Devanagari",serif;gap:6px 24px}
+.ancestors-closing{margin-top:10px;color:#9a7440;font:600 18px/1.6 "Noto Serif Devanagari",serif}
+@media(max-width:760px){.ancestors-section{padding-left:14px;padding-right:14px}.ancestors-scroll{max-height:56vh}.ancestors-byline{flex-direction:column;gap:2px}}
+</style>
+
+<section aria-labelledby="ancestors-title" class="ancestors-section" id="ancestors">
+<div class="ancestors-inner">
+<div class="ancestors-heading">
+<span class="ancestors-kicker" data-ck="heritage:27">A TRIBUTE TO OUR ROOTS</span>
+<span aria-hidden="true" class="ancestors-flourish">✥</span>
+<h2 data-ck="heritage:28" id="ancestors-title" lang="hi">!! पूर्वजों को नमन !!</h2>
+<p data-ck="heritage:29">In Reverence<br/>of Our Ancestors</p>
+</div>
+<div aria-label="Poem - scroll to read" class="ancestors-scroll" role="region" tabindex="0">
+<div class="ancestors-poem" lang="hi">
+<p data-ck="heritage:30">वो कल थे तो आज हम हैं।<br/>उनके ही तो अंश हम हैं।।</p>
+<p data-ck="heritage:31">जीवन मिला उन्हीं से।<br/>उनके कर्तव्य हम हैं।।</p>
+<p data-ck="heritage:32">सदियों से चलती आयी।<br/>श्रृंखलाओं की कड़ी हम हैं।।</p>
+<p data-ck="heritage:33">पुण्य धर्म उनके ही दिये।<br/>उनके प्रतीक हम हैं।।</p>
+<p data-ck="heritage:34">रीत रिवाज उनके हैं दिये।<br/>संस्कारों में उनके हम हैं।।</p>
+<p data-ck="heritage:35">देखा नहीं सब पुरखों को।<br/>पर उनके ऋणी तो हम हैं।।</p>
+<p data-ck="heritage:36">दिखते नहीं वो हमको।<br/>पर उनकी नजर में तो हम हैं।।</p>
+<p data-ck="heritage:37">देते सदा आशीष हमको।<br/>धन्य उनसे हम हैं।।</p>
+<p data-ck="heritage:38">खुश होते उन्नति से।<br/>दुःखी होते अवनति से।।</p>
+<p data-ck="heritage:39">देते हमें सहारा।<br/>उनकी संतान जो हम हैं।।</p>
+<p data-ck="heritage:40">आओ नमन कर लें कृतज्ञ हो लें।<br/>क्षमा माँग लें, आशीष ले लें।।</p>
+</div>
+<div class="ancestors-prayer" data-ck="heritage:41" lang="hi">
+      आइये हम सब मन से अपने पूर्वजों के लिए प्रार्थना करें<br/>
+      जहाँ कहीं भी हों, वे प्रसन्न रहें।<br/>
+      और हम सब के ऊपर अपना आशीर्वाद और कृपा बनाये रखें।
+    </div>
+<div class="ancestors-byline" lang="hi">
+<span data-ck="heritage:42">◆ देवेंद्र कुमार मंत्री</span>
+<span data-ck="heritage:43">◆ राम मोहन मंत्री ◆</span>
+</div>
+<div class="ancestors-closing" data-ck="heritage:44" lang="hi">!! पूर्वजों को नमन !!</div>
+</div>
+</div>
+</section>
+
+<!-- NEXT PAGE -->
+<a class="next-page" href="architecture.html">
+<small data-ck="heritage:96" data-en="NEXT CHAPTER" data-hi="अगला अध्याय">
+NEXT CHAPTER
+</small>
+<b data-ck="heritage:97" data-en="Art &amp; Architecture" data-hi="कला और वास्तुकला">
+Architecture &amp; Temples
+</b>
+<span>→</span>
+</a>
+</main>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-top">
+<div class="footer-brand">
+<span class="brand-seal">✥</span>
+<div>
+<b>MANTRIYON KI CHHATRI</b>
+<small data-ck="heritage:98">CHURU · RAJASTHAN</small>
+</div>
+</div>
+<p data-ck="heritage:99" data-en="A legacy of family. A story of heritage. A treasure of Rajasthan." data-hi="परिवार की विरासत। धरोहर की कहानी। राजस्थान का अनमोल खजाना।">
+
+A legacy of family. A story of heritage. A treasure of Rajasthan.
+
+</p>
+<a class="back-top" data-ck="heritage:100" data-en="BACK TO TOP ↑" data-hi="ऊपर जाएँ ↑" href="#">BACK TO TOP ↑</a>
+</div>
+<div class="footer-links">
+<a data-ck="heritage:101" data-en="Home" data-hi="मुख पृष्ठ" href="index.html">Home</a>
+<a data-ck="heritage:102" data-en="Heritage" data-hi="विरासत" href="heritage.html">Heritage</a>
+<a data-ck="heritage:103" data-en="Architecture" data-hi="वास्तुकला" href="architecture.html">Architecture</a>
+<a data-ck="heritage:104" data-en="Gallery" data-hi="चित्र दीर्घा" href="gallery.html">Gallery</a>
+
+<a data-ck="heritage:106" data-en="Visit" data-hi="दर्शन" href="visit.html">Visit</a>
+<a data-en="In the Press" data-hi="प्रेस में" href="press.html">In the Press</a></div>
+<div class="footer-bottom">
+<span>
+© <span id="year"></span> MANTRIYON KI CHHATRI
+</span>
+<span data-ck="heritage:107" data-en="HERITAGE · FAMILY · CULTURE" data-hi="विरासत · परिवार · संस्कृति">HERITAGE · FAMILY · CULTURE</span>
+
+<a class="admin-link" href="index.html?login=1" rel="nofollow" style="color:#d4b477">ADMIN</a></div>
+</footer>
+<!-- CMS PREVIEW -->
+<!-- SCRIPTS -->
+<script src="script.js"></script>
+<script src="palace.js"></script>
+<script src="pages.js"></script><script src="lightbox.js"></script><script src="login.js"></script>
+</body>
+</html>

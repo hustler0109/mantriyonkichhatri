@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chhatri dashboard</title>
+<style>*{box-sizing:border-box}body{font:15px system-ui,sans-serif;margin:0 auto;max-width:900px;padding:16px;background:#f6f1e8;color:#33261f}h1,h2{font-family:Georgia,serif;font-weight:500}input,textarea,select,button{font:inherit;padding:8px;margin:4px 0}input:not([type=file]),textarea{width:100%}button{background:#4a342a;color:#fff;border:0;border-radius:4px;cursor:pointer;margin-right:6px}nav button{background:#e6dac6;color:#33261f}nav button.on{background:#9a6b2f;color:#fff}.row{background:#fff;padding:12px;margin:10px 0;border-radius:6px}img,video{max-height:100px;max-width:180px}nav{position:sticky;top:0;background:#f6f1e8;padding:6px 0;z-index:5;display:flex;flex-wrap:wrap;gap:4px}nav button{margin:0}.row select{display:block}</style>
+<a href="index.html" style="display:inline-block;padding:8px 14px;background:#e6dac6;color:#33261f;border-radius:4px;text-decoration:none">← Back to Home</a>
+<h1>Mantriyon Ki Chhatri dashboard</h1><div id="app">Loading…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script><script src="content-map.js"></script>
+<script>
+const A=document.getElementById('app');
+const TABS={overview:'Overview',visitors:'Visitors',index:'Homepage',heritage:'Heritage',architecture:'Architecture',gallery:'Gallery',press:'Press',visit:'Visit',language:'Language',settings:'Settings'};
+const MODULES=['heritage','architecture','press'];
+['restoration','videos'].forEach(k=>delete CONTENT_MAP[k]); /* these pages no longer exist */
+const SECTIONS={index:[['film','Film section'],['explore','"Choose your chapter" cards'],['timeline','Preservation timeline']],heritage:[['monument','Monument story'],['trustees','Past & Present Trustees'],['ancestors','Tribute to our roots (poem)']],architecture:[['architecture','Craft gallery'],['temples','Temples of the Chhatri']]};
+const openFolders=new Set();
+let db,me,tab='overview';
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(Boolean));return e};
+const btn=(t,f)=>el('button',{type:'button',onclick:async()=>{try{await f()}catch(e){alert(e.message)}}},t);
+const input=(ph,value='',tag='input')=>el(tag,{placeholder:ph,value:value||'',title:ph});
+const run=async q=>{const{data,error,count}=await q;if(error)throw error;return count??data};
+const url=p=>!p?'':p.startsWith('assets/')?p:db.storage.from('media').getPublicUrl(p).data.publicUrl;
+const preview=p=>!p?null:/\.(mp4|webm)$/i.test(p)?el('video',{src:url(p),controls:true}):/\.pdf$/i.test(p)?el('a',{href:url(p),target:'_blank'},'Open PDF'):el('img',{src:url(p),alt:''});
+async function shrink(file){if(!/^image\/(jpeg|png)$/.test(file.type)||file.size<400000)return file;
+ try{const bmp=await createImageBitmap(file),k=Math.min(1,2200/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));
+  return blob&&blob.size<file.size?new File([blob],file.name.replace(/\.\w+$/,'.jpg'),{type:'image/jpeg'}):file}catch(e){return file}}
+async function upload(file){file=await shrink(file);const path=`${crypto.randomUUID()}.${file.name.split('.').pop().toLowerCase()}`;await run(db.storage.from('media').upload(path,file,{contentType:file.type}));return path}
+const filePick=on=>el('input',{type:'file',accept:'image/*,video/mp4,video/webm,application/pdf',onchange:async e=>{try{if(e.target.files[0])await on(e.target.files[0])}catch(x){alert(x.message)}}});
+
+function signIn(){location.replace('index.html?login=1')}
+async function start(){
+ const{data}=await db.auth.getSession();if(!data.session)return signIn();
+ me=await run(db.from('admins').select('*').eq('user_id',data.session.user.id).maybeSingle());
+ if(!me){await db.auth.signOut();return signIn()}
+ show()}
+async function show(){
+ const y=scrollY,body=el('div');
+ try{
+  if(tab=='overview')await overview(body);else if(tab=='visitors')await visitors(body);else if(tab=='language')await language(body);else if(tab=='settings')await settings(body);
+  else{if(SECTIONS[tab])await sectionsPanel(body,tab);if(tab=='visit')await visit(body);if(tab=='gallery')await gallery(body);
+   if(tab=='architecture')await entries(body,'temples');if(MODULES.includes(tab))await entries(body,tab);if(CONTENT_MAP[tab])await pageEditor(body,tab)}
+ }catch(e){body.append(el('p',{},'Could not load: '+e.message))}
+ A.replaceChildren(el('nav',{},...Object.entries(TABS).map(([k,v])=>{const b=btn(v,()=>{tab=k;scrollTo(0,0);return show()});b.className=k==tab?'on':'';return b})),body);scrollTo(0,y)}
+
+async function overview(box){
+ for(const t of ['items','folders']){const all=await run(db.from(t).select('*',{count:'exact',head:true}));const drafts=await run(db.from(t).select('*',{count:'exact',head:true}).eq('published',false));box.append(el('div',{className:'row'},`${t=='items'?'Entries':'Folders'}: ${all} (${drafts} drafts)`))}}
+
+async function visitors(box){
+ const s=await run(db.rpc('visit_stats'))||{};
+ box.append(el('div',{className:'row'},`Visitors today: ${s.today||0} · All visitors: ${s.visitors||0} · Page views: ${s.views||0}`));
+ let names;try{names=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+ for(const[k,title]of [['days','Daily visitors (last 30 active days)'],['countries','Countries'],['places','Cities (approximate)'],['pages','Page views by page']]){
+  const rows=s[k]||[],max=Math.max(1,...rows.map(r=>r.n));
+  box.append(el('h2',{},title),el('div',{className:'row'},rows.length?'':'No visits yet.',...rows.map(r=>{const bar=el('div');bar.style.cssText=`height:6px;background:#9a6b2f;width:${100*r.n/max}%`;
+   const label=k=='countries'&&/^[A-Z]{2}$/.test(r.name)&&names?names.of(r.name):r.name||'Unknown';return el('div',{},`${label}: ${r.n}`,bar)})))}}
+
+async function renumber(table,list){await Promise.all(list.map((r,n)=>run(db.from(table).update({sort:(n+1)*10}).eq('id',r.id))))}
+const mover=(table,list,i)=>[
+ btn('▲ Up',async()=>{if(i<1)return;const a=[...list];[a[i-1],a[i]]=[a[i],a[i-1]];await renumber(table,a);show()}),
+ btn('▼ Down',async()=>{if(i>=list.length-1)return;const a=[...list];[a[i+1],a[i]]=[a[i],a[i+1]];await renumber(table,a);show()})];
+const removeFiles=paths=>{const f=paths.filter(p=>p&&!p.startsWith('assets/'));return f.length?run(db.storage.from('media').remove(f)):null};
+
+/* ---------- Page sections: shift up / down ---------- */
+async function sectionsPanel(box,page){
+ const row=await run(db.from('settings').select('value').eq('key','layout').maybeSingle()),all=row?.value||{};
+ const defs=SECTIONS[page],names=Object.fromEntries(defs);
+ const order=(all[page]||[]).filter(id=>names[id]);defs.forEach(([id])=>{if(!order.includes(id))order.push(id)});
+ const wrap=el('div',{className:'row'});
+ const draw=()=>wrap.replaceChildren(...order.map((id,n)=>el('div',{style:'margin:6px 0'},el('b',{},(n+1)+'. '+names[id]+'  '),
+  btn('▲',()=>{if(n>0){[order[n-1],order[n]]=[order[n],order[n-1]];draw()}}),btn('▼',()=>{if(n<order.length-1){[order[n+1],order[n]]=[order[n],order[n+1]];draw()}}))));
+ draw();
+ const put=async v=>{await run(db.from('settings').upsert({key:'layout',value:v}));alert('Saved. Refresh the website to see the new order.')};
+ box.append(el('h2',{},'Page sections - shift up or down'),el('p',{},'The top banner always stays first. Move the sections below it, then press Save order.'),wrap,
+  el('div',{className:'row'},btn('Save order',()=>put({...all,[page]:order})),btn('Restore original order',async()=>{const v={...all};delete v[page];await put(v);show()})))}
+
+/* ---------- Gallery: folders, pictures, videos ---------- */
+async function gallery(box){
+ const folders=await run(db.from('folders').select('*').eq('module','gallery').order('sort').order('created_at'));
+ const items=await run(db.from('items').select('*').eq('module','gallery').order('sort').order('created_at'));
+ box.append(el('h2',{},'Gallery folders'),el('p',{},'Each folder is a card on the Gallery page. Open a folder to add or remove pictures and videos, edit captions and move things up or down.'));
+ const nen=input('New folder name (English)'),nhi=input('New folder name (Hindi)'),nde=input('Short description (English, optional)','','textarea'),ndh=input('Short description (Hindi, optional)','','textarea');
+ box.append(el('div',{className:'row'},el('b',{},'+ Add a new folder'),nen,nhi,nde,ndh,btn('Create folder',async()=>{
+  if(!nen.value.trim())throw Error('Please enter a folder name.');
+  await run(db.from('folders').insert({module:'gallery',name_en:nen.value.trim(),name_hi:nhi.value.trim(),desc_en:nde.value.trim(),desc_hi:ndh.value.trim(),sort:(folders.length+1)*10,published:true}));show()})));
+ folders.forEach((f,fi)=>{
+  const mine=items.filter(i=>i.folder_id==f.id);
+  const det=el('details',{className:'row',open:openFolders.has(f.id)});det.addEventListener('toggle',()=>det.open?openFolders.add(f.id):openFolders.delete(f.id));
+  det.append(el('summary',{style:'cursor:pointer;font-weight:600'},`${fi+1}. ${f.name_en||'(no name)'} · ${mine.length} item${mine.length==1?'':'s'} · ${f.published?'Published':'Hidden'}`));
+  const en=input('Name (English)',f.name_en),hi=input('Name (Hindi)',f.name_hi),de=input('Description (English)',f.desc_en,'textarea'),dh=input('Description (Hindi)',f.desc_hi,'textarea');
+  let cover=f.cover_path;const cshown=el('div',{},preview(cover));
+  const saveF=published=>run(db.from('folders').update({name_en:en.value,name_hi:hi.value,desc_en:de.value,desc_hi:dh.value,cover_path:cover||null,published}).eq('id',f.id)).then(show);
+  det.append(en,hi,de,dh,el('div',{},el('b',{},'Folder cover picture '),cshown,filePick(async file=>{cover=await upload(file);cshown.replaceChildren(preview(cover))}),btn('Use first picture as cover',()=>{cover=null;cshown.replaceChildren()})),
+   btn('Save folder',()=>saveF(f.published)),btn(f.published?'Hide folder':'Publish folder',()=>saveF(!f.published)),...mover('folders',folders,fi),
+   btn('Delete folder',async()=>{if(!confirm('Delete this folder and ALL its pictures?'))return;await run(db.from('folders').delete().eq('id',f.id));await removeFiles([f.cover_path,...mine.map(i=>i.media_path)]);show()}));
+  const status=el('span',{});
+  det.append(el('h3',{},'Pictures & videos'),el('div',{className:'row',style:'background:#f6f1e8'},el('b',{},'+ Add pictures or videos '),el('input',{type:'file',multiple:true,accept:'image/*,video/mp4,video/webm',onchange:async e=>{
+   try{const files=[...e.target.files];let n=mine.length;for(const[k,file]of files.entries()){status.textContent=` Uploading ${k+1} of ${files.length}…`;
+    const path=await upload(file);await run(db.from('items').insert({module:'gallery',folder_id:f.id,media_path:path,title_en:file.name.replace(/\.\w+$/,''),sort:(++n)*10,published:true}))}
+    openFolders.add(f.id);show()}catch(x){status.textContent='';alert(x.message)}}}),status));
+  mine.forEach((i,n)=>{
+   const t1=input('Caption (English)',i.title_en),t2=input('Caption (Hindi)',i.title_hi);
+   const save=pub=>run(db.from('items').update({title_en:t1.value,title_hi:t2.value,published:pub}).eq('id',i.id)).then(show);
+   det.append(el('div',{className:'row',style:'background:#faf6ee'},el('b',{},`${n+1} · ${i.published?'Visible':'Hidden'}`),preview(i.media_path),t1,t2,
+    btn('Save caption',()=>save(i.published)),btn(i.published?'Hide':'Show',()=>save(!i.published)),...mover('items',mine,n),
+    btn('Remove',async()=>{if(!confirm('Remove this picture?'))return;await run(db.from('items').delete().eq('id',i.id));await removeFiles([i.media_path]);show()})))});
+  box.append(det)})}
+
+/* ---------- Cards (Heritage / Architecture extras, temple cards, press clippings) ---------- */
+async function entries(box,module){
+ const items=await run(db.from('items').select('*').eq('module',module).order('sort').order('created_at'));
+ const T={temples:'Temple cards',heritage:'Extra cards',architecture:'Extra cards (bottom of page)',press:'Newspaper clippings'}[module];
+ const hint={temples:'The cards under "Temples of the Chhatri". Add, remove, edit or move them. "Photo focus" is optional and decides which part of a tall picture is shown, e.g. 58% center.',heritage:'Extra cards shown at the bottom of the Heritage page.',architecture:'Extra cards shown at the bottom of the Architecture page.',press:'One newspaper clipping per entry.'}[module];
+ box.append(el('h2',{},T),el('p',{},hint));
+ if(module=='press')box.append(el('div',{className:'row'},el('b',{},'Add many clippings at once (saved as drafts) '),el('input',{type:'file',multiple:true,accept:'image/*,application/pdf',onchange:async e=>{try{let n=items.length;for(const file of e.target.files){const path=await upload(file);await run(db.from('items').insert({module,media_path:path,title_en:file.name.replace(/\.\w+$/,''),sort:(++n)*10,published:false}))}show()}catch(x){alert(x.message)}}}),btn('Publish all drafts',async()=>{await run(db.from('items').update({published:true}).eq('module',module).eq('published',false));show()})));
+ for(const[n,i]of [...items,{module,published:module=='temples',sort:(items.length+1)*10}].entries()){
+  const f={title_en:input('Title (English)',i.title_en),title_hi:input('Title (Hindi)',i.title_hi),body_en:input('Description (English)',i.body_en,'textarea'),body_hi:input('Description (Hindi)',i.body_hi,'textarea')};
+  if(module=='temples')f.label_en=input('Photo focus (optional, e.g. 58% center)',i.label_en);
+  else{f.label_en=input('Small heading (English, optional)',i.label_en);f.label_hi=input('Small heading (Hindi, optional)',i.label_hi);f.link_url=input('Link (optional, https://)',i.link_url)}
+  let path=i.media_path;const shown=el('div',{},preview(path));
+  const save=async published=>{const row={module,published,media_path:path||null};for(const k in f)row[k]=f[k].value;
+   if(row.link_url&&!/^https:\/\//.test(row.link_url))throw Error('Links must start with https://');
+   if(!i.id)row.sort=i.sort;await run(i.id?db.from('items').update(row).eq('id',i.id):db.from('items').insert(row));show()};
+  box.append(el('div',{className:'row'},el('b',{},i.id?(i.published?'Published':'Draft')+' · card '+(n+1):'+ Add a new card'),shown,filePick(async file=>{path=await upload(file);shown.replaceChildren(preview(path))}),...Object.values(f),
+   btn(module=='temples'?'Save':'Save draft',()=>save(module=='temples'?true:false)),module!='temples'&&btn('Publish',()=>save(true)),module=='temples'&&i.id&&btn(i.published?'Hide':'Show',()=>save(!i.published)),
+   ...(i.id?mover('items',items,n):[]),i.id&&btn('Delete',async()=>{if(!confirm('Delete this card?'))return;await run(db.from('items').delete().eq('id',i.id));await removeFiles([i.media_path]);show()})))}}
+
+async function pageEditor(box,page,onlyMissing){
+ const rows=await run(db.from('page_content').select('*').eq('page',page));
+ const get=k=>rows.find(r=>r.key==k&&r.status=='draft')||rows.find(r=>r.key==k);
+ const write=async(key,v,publish)=>{await run(db.from('page_content').upsert((publish?['draft','published']:['draft']).map(status=>({page,key,status,...v,updated_at:new Date().toISOString()}))));show()};
+ const state=k=>{const d=rows.find(r=>r.key==k&&r.status=='draft'),p=rows.find(r=>r.key==k&&r.status=='published');return !d&&!p?'Original':d&&p&&d.en==p.en&&d.hi==p.hi&&d.media_path==p.media_path?'Published':'Draft'};
+ const reset=k=>btn('Restore original',async()=>{await run(db.from('page_content').delete().eq('page',page).eq('key',k));show()});
+ const map=CONTENT_MAP[page];
+ if(!onlyMissing){box.append(el('h2',{},'Page pictures'));
+  for(const[k,src]of map.images){let path=get(k)?.media_path||src;const shown=el('span',{},preview(path));
+   box.append(el('div',{className:'row'},el('b',{},state(k)+' '),shown,filePick(async file=>{path=await upload(file);await write(k,{media_path:path},false)}),btn('Publish',()=>write(k,{media_path:path},true)),reset(k)))}}
+ box.append(el('h2',{},onlyMissing?TABS[page]||page:'Page text'));
+ for(const[k,en0,hi0]of map.texts){const r=get(k),hiNow=r?r.hi:hi0;if(onlyMissing&&hiNow)continue;
+  const en=input('English',r?r.en:en0,'textarea'),hi=input('Hindi',hiNow,'textarea');const v=()=>({en:en.value,hi:hi.value});
+  box.append(el('div',{className:'row'},el('b',{},state(k)),en,hi,btn('Save draft',()=>write(k,v(),false)),btn('Publish',()=>write(k,v(),true)),reset(k)))}}
+
+async function language(box){box.append(el('p',{},'Page text that still has no Hindi.'));for(const p in CONTENT_MAP)await pageEditor(box,p,true)}
+
+async function visit(box){
+ const row=await run(db.from('settings').select('value').eq('key','visit').maybeSingle()),v=row?.value||{};
+ const f={address_en:'Address (English)',address_hi:'Address (Hindi)',info_en:'Visiting information (English)',info_hi:'Visiting information (Hindi)',map_url:'Google Maps embed link'};
+ for(const k in f)f[k]=input(f[k],v[k],k=='map_url'?'input':'textarea');
+ box.append(el('h2',{},'Visit information'),el('div',{className:'row'},...Object.values(f),btn('Save and publish',async()=>{const value={};for(const k in f)value[k]=f[k].value.trim();if(value.map_url&&!value.map_url.startsWith('https://www.google.com/maps/embed'))throw Error('Use the link from Google Maps: Share, then Embed a map.');await run(db.from('settings').upsert({key:'visit',value}));alert('Saved')})))}
+
+async function settings(box){
+ const pw=input('New password (10+ characters)');pw.type='password';
+ box.append(el('h2',{},'My account'),el('div',{className:'row'},`${me.display_name} (${me.role})`,pw,btn('Change password',async()=>{if(pw.value.length<10)throw Error('Use at least 10 characters.');const{error}=await db.auth.updateUser({password:pw.value});if(error)throw error;pw.value='';alert('Password changed')}),btn('Sign out',async()=>{await db.auth.signOut();location.href='index.html'})));
+ if(me.role!='owner')return;
+ box.append(el('h2',{},'Administrators'));
+ for(const a of await run(db.from('admins').select('*')))box.append(el('div',{className:'row'},`${a.display_name} (${a.role}) `,a.user_id!=me.user_id&&btn('Remove access',async()=>{if(confirm('Remove '+a.display_name+'?')){await run(db.from('admins').delete().eq('user_id',a.user_id));show()}})));
+ const id=input('User UID (from Supabase, Authentication, Users)'),name=input('Name'),role=el('select',{},el('option',{value:'editor'},'Editor'),el('option',{value:'owner'},'Owner'));
+ box.append(el('div',{className:'row'},id,name,role,btn('Add administrator',async()=>{await run(db.from('admins').insert({user_id:id.value.trim(),display_name:name.value,role:role.value}));show()})))}
+
+if(!window.supabase)A.textContent='Could not load Supabase. Check your internet connection.';
+else if(!SUPABASE_URL||!SUPABASE_KEY)A.textContent='Add your Project URL and publishable key to supabase-config.js, then reload.';
+else if(SUPABASE_KEY.startsWith('sb_secret'))A.textContent='That is the secret key. Remove it and use the publishable key.';
+else{db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);start().catch(e=>A.textContent=e.message)}
+</script></html>
