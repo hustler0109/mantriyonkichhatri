@@ -570,3 +570,15 @@ img{image-rendering:auto}
   .ancestors-prayer { margin-top: 34px; padding: 22px 8px; }
   .ancestors-byline { flex-direction: column; gap: 5px; }
 }
+/* Hero heading: stop descenders (y, g, p) being clipped, keep text clear of the navbar */
+.page-hero {
+  height: auto;
+  min-height: 62vh;
+  padding-top: 120px;      /* keeps breadcrumb + heading below the navbar */
+  box-sizing: border-box;
+}
+
+.page-hero .page-hero-inner h1 {
+  line-height: 1.1;        /* was .92 */
+  padding-bottom: .16em;   /* room for the tails of y, g, p */
+}
