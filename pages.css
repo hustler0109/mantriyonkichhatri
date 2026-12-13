@@ -628,3 +628,47 @@ body.hi .page-hero,
 body.hi .archive-masthead {
   min-height: 420px !important;
 }
+
+/* ===== Architecture page: compact sections that fit on one screen ===== */
+
+/* "Shekhawati, in every detail." section */
+#architecture.craft { padding: 88px 10% 40px; }      /* same gap as other pages' first section */
+#architecture .section-index { display: none; }       /* hidden label was adding ~60px of empty space */
+
+#architecture .craft-heading {                        /* title, then subtitle underneath */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 22px;
+}
+#architecture .craft-heading h2 {
+  font-size: clamp(32px, 3.6vw, 46px) !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0;
+  margin: 6px 0 0;
+}
+#architecture .craft-heading > p {
+  max-width: none;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#architecture .craft-gallery { gap: 18px !important; }
+#architecture .craft-photo { height: clamp(170px, 28vh, 300px) !important; }  /* scales with screen height */
+#architecture .craft-caption { padding: 10px 4px 6px; }
+#architecture .craft-caption h3 { font-size: 19px; }
+#architecture .craft-desc { font-size: 12px; line-height: 1.5; padding: 0 6px 12px; }
+
+/* "Temples of the Chhatri" section */
+#temples.temple-cards-section { padding: 48px 6%; }
+#temples .temple-cards-heading { margin: 0 auto 22px; }
+#temples .temple-cards-heading h2 { font-size: clamp(30px, 3.4vw, 44px); margin: 6px 0; }
+#temples .temple-cards-heading > p:last-child { margin: 0; font-size: 14px; line-height: 1.5; }
+#temples .temple-cards-grid { gap: 18px; }
+#temples .temple-card-image { aspect-ratio: auto; height: clamp(170px, 30vh, 300px); }
+#temples .temple-card-copy { padding: 14px 18px 16px; }
+#temples .temple-card-number { margin-bottom: 4px; font-size: 15px; }
+#temples .temple-card-copy h3 { font-size: 21px; margin: 0 0 4px; }
+#temples .temple-card-copy p { font-size: 13px; line-height: 1.5; }
