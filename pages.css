@@ -570,15 +570,26 @@ img{image-rendering:auto}
   .ancestors-prayer { margin-top: 34px; padding: 22px 8px; }
   .ancestors-byline { flex-direction: column; gap: 5px; }
 }
-/* Hero heading: stop descenders (y, g, p) being clipped, keep text clear of the navbar */
-.page-hero {
+/* Same hero height on every page (Heritage, Architecture, Gallery, Visit, Press) */
+.page-hero,
+.archive-masthead {
   height: auto;
-  min-height: 62vh;
-  padding-top: 120px;      /* keeps breadcrumb + heading below the navbar */
+  min-height: 560px !important;
+  padding-top: 120px;
   box-sizing: border-box;
 }
 
-.page-hero .page-hero-inner h1 {
-  line-height: 1.1;        /* was .92 */
-  padding-bottom: .16em;   /* room for the tails of y, g, p */
+body.hi .page-hero,
+body.hi .archive-masthead {
+  min-height: 560px !important;   /* Hindi pages too */
+}
+
+@media (max-width: 560px) {
+  .page-hero,
+  .archive-masthead,
+  body.hi .page-hero,
+  body.hi .archive-masthead {
+    min-height: 480px !important;   /* shorter on phones */
+    padding-top: 100px;
+  }
 }
