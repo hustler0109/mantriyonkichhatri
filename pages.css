@@ -570,26 +570,54 @@ img{image-rendering:auto}
   .ancestors-prayer { margin-top: 34px; padding: 22px 8px; }
   .ancestors-byline { flex-direction: column; gap: 5px; }
 }
-/* Same hero height on every page (Heritage, Architecture, Gallery, Visit, Press) */
+
+/* ===== Compact hero on all inner pages (Home is untouched) ===== */
 .page-hero,
-.archive-masthead {
-  height: auto;
-  min-height: 560px !important;
-  padding-top: 120px;
+.archive-masthead,
+body.hi .page-hero,
+body.hi .archive-masthead {
+  height: auto !important;
+  min-height: clamp(260px, 33vh, 380px) !important;   /* about 1/3 of the screen */
+  padding-top: 96px !important;                        /* clears the navbar */
   box-sizing: border-box;
 }
 
-body.hi .page-hero,
-body.hi .archive-masthead {
-  min-height: 560px !important;   /* Hindi pages too */
+/* Heritage / Architecture / Gallery / Visit */
+.page-hero .page-hero-inner { padding-bottom: 28px !important; }
+.page-hero .crumb { margin: 0 0 10px; }
+.page-hero .page-hero-inner h1 {
+  font-size: clamp(32px, 4.2vw, 54px) !important;
+  line-height: 1.1;
+  padding-bottom: .16em;       /* keeps y, g, p from being cut */
+}
+.page-hero .page-sub { margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
+
+/* Press page */
+.archive-masthead .masthead-copy { padding: 0 10% 28px; }
+.archive-masthead .masthead-copy .eyebrow { margin-bottom: 10px; }
+.archive-masthead .masthead-copy h1 {
+  font-size: clamp(32px, 4.2vw, 54px) !important;
+  line-height: 1.1 !important;
+  margin: 0;
+}
+.archive-masthead .masthead-copy h1 br { display: none; }                 /* one line */
+.archive-masthead .masthead-copy h1 i { display: inline !important; }
+.archive-masthead .masthead-copy h1 i::before { content: " "; }
+.archive-masthead .masthead-copy > p:last-child { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+
+/* Hindi pages */
+html body.hi .page-hero .page-inner h1,
+html body.hi .page-hero .page-hero-inner h1,
+html body.hi .archive-masthead .masthead-copy h1 {
+  font-size: clamp(28px, 3.6vw, 44px) !important;
+  line-height: 1.3 !important;
 }
 
+/* Phones */
 @media (max-width: 560px) {
-  .page-hero,
-  .archive-masthead,
-  body.hi .page-hero,
-  body.hi .archive-masthead {
-    min-height: 480px !important;   /* shorter on phones */
-    padding-top: 100px;
+  .page-hero, .archive-masthead,
+  body.hi .page-hero, body.hi .archive-masthead {
+    min-height: 240px !important;
+    padding-top: 84px !important;
   }
 }
