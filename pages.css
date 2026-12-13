@@ -620,3 +620,11 @@ html body.hi .archive-masthead .masthead-copy h1 {
     padding-top: 90px !important;
   }
 }
+
+
+.page-hero,
+.archive-masthead,
+body.hi .page-hero,
+body.hi .archive-masthead {
+  min-height: 400px !important;
+}
