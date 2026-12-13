@@ -626,5 +626,5 @@ html body.hi .archive-masthead .masthead-copy h1 {
 .archive-masthead,
 body.hi .page-hero,
 body.hi .archive-masthead {
-  min-height: 400px !important;
+  min-height: 360px !important;
 }
