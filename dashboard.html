@@ -141,7 +141,7 @@ async function language(box){box.append(el('p',{},'Page text that still has no H
 
 async function visit(box){
  const row=await run(db.from('settings').select('value').eq('key','visit').maybeSingle()),v=row?.value||{};
- const f={address_en:'Address (English)',address_hi:'Address (Hindi)',info_en:'Visiting information (English)',info_hi:'Visiting information (Hindi)',map_url:'Google Maps embed link'};
+ const f={address_en:'Address (English)',address_hi:'Address (Hindi)',timings_en:'Timings (English)',timings_hi:'Timings (Hindi)',info_en:'Visiting information (English)',info_hi:'Visiting information (Hindi)',map_url:'Google Maps embed link'};
  for(const k in f)f[k]=input(f[k],v[k],k=='map_url'?'input':'textarea');
  box.append(el('h2',{},'Visit information'),el('div',{className:'row'},...Object.values(f),btn('Save and publish',async()=>{const value={};for(const k in f)value[k]=f[k].value.trim();if(value.map_url&&!value.map_url.startsWith('https://www.google.com/maps/embed'))throw Error('Use the link from Google Maps: Share, then Embed a map.');await run(db.from('settings').upsert({key:'visit',value}));alert('Saved')})))}
 
